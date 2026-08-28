@@ -51,6 +51,27 @@ function App() {
   const [carregando, setCarregando] = useState(true)
   const [carregandoDados, setCarregandoDados] = useState(false)
 
+  const [instalacaoPWA, setInstalacaoPWA] = useState(null)
+
+  useEffect(() => {
+    function capturarInstalacao(evento) {
+      evento.preventDefault()
+      setInstalacaoPWA(evento)
+    }
+
+    window.addEventListener(
+      'beforeinstallprompt',
+      capturarInstalacao
+    )
+
+    return () => {
+      window.removeEventListener(
+        'beforeinstallprompt',
+        capturarInstalacao
+      )
+    }
+  }, [])
+
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erroLogin, setErroLogin] = useState('')
@@ -3831,7 +3852,21 @@ function App() {
       <Cabecalho />
 
       <main className="conteudo">
+
+        {instalacaoPWA && (
+          <button
+            type="button"
+            onClick={async () => {
+              await instalacaoPWA.prompt()
+              setInstalacaoPWA(null)
+            }}
+          >
+            📱 Instalar App Walnut
+          </button>
+        )}
+
         <section className="boas-vindas">
+        
           <h2>
             Olá! 👋
           </h2>
