@@ -2034,7 +2034,7 @@ function App() {
    * =====================================================
    */
 
-  if (tela === 'fervura') {
+    if (tela === 'fervura') {
     const evaporacao =
       calcularEvaporacao()
 
@@ -2045,7 +2045,8 @@ function App() {
       <div className="app">
         <Cabecalho />
 
-        <main className="conteudo">
+        <main className="conteudo tela-formulario">
+
           <button
             className="voltar"
             type="button"
@@ -2054,306 +2055,413 @@ function App() {
             ← Voltar
           </button>
 
-          <h2>
-            Registro de Fervura
-          </h2>
+          <div className="titulo-formulario">
+            <div className="titulo-icone">
+              🔥
+            </div>
 
-          <form
-            onSubmit={
-              salvarFervura
-            }
-          >
-            <label>
-              Data
+            <div>
+              <h2>Registro de Fervura</h2>
+              <p>
+                Registre os dados da batelada e
+                acompanhe os resultados.
+              </p>
+            </div>
+          </div>
 
-              <input
-                type="date"
-                value={
-                  formFervura.data_batelada
-                }
-                onChange={e =>
-                  alterarFervura(
-                    'data_batelada',
-                    e.target.value
-                  )
-                }
-                required
-              />
-            </label>
+          <form onSubmit={salvarFervura}>
 
-            <label>
-              Código da batelada
+            {/* =====================================================
+                DADOS DA BATELADA
+            ===================================================== */}
 
-              <input
-                type="text"
-                placeholder="Ex.: 270826-1"
-                value={
-                  formFervura.codigo
-                }
-                onChange={e =>
-                  alterarFervura(
-                    'codigo',
-                    e.target.value
-                  )
-                }
-                required
-              />
-            </label>
+            <div className="bloco-formulario">
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  01
+                </span>
 
-            <label>
-              Produto
+                <div>
+                  <h3>Dados da batelada</h3>
+                  <p>Identificação da produção</p>
+                </div>
+              </div>
 
-              <select
-                value={
-                  formFervura.produto_id
-                }
-                onChange={e =>
-                  alterarFervura(
-                    'produto_id',
-                    e.target.value
-                  )
-                }
-                required
-              >
-                <option value="">
-                  Selecione...
-                </option>
+              <div className="campo-duplo">
 
-                {produtos.map(
-                  produto => (
-                    <option
-                      key={produto.id}
-                      value={
-                        produto.id
-                      }
-                    >
-                      {
-                        produto.nome
-                      }
-                    </option>
-                  )
-                )}
-              </select>
-            </label>
+                <label>
+                  Data
 
-            <label>
-              Tanque destino
+                  <input
+                    type="date"
+                    value={
+                      formFervura.data_batelada
+                    }
+                    onChange={e =>
+                      alterarFervura(
+                        'data_batelada',
+                        e.target.value
+                      )
+                    }
+                    required
+                  />
+                </label>
 
-              <select
-                value={
-                  formFervura.tanque_id
-                }
-                onChange={e =>
-                  alterarFervura(
-                    'tanque_id',
-                    e.target.value
-                  )
-                }
-              >
-                <option value="">
-                  Selecione...
-                </option>
+                <label>
+                  Código da batelada
 
-                {tanques.map(
-                  tanque => (
-                    <option
-                      key={tanque.id}
-                      value={
-                        tanque.id
-                      }
-                    >
-                      {
-                        tanque.nome
-                      }{' '}
-                      —{' '}
-                      {
-                        tanque.capacidade_litros
-                      }{' '}
-                      L
-                    </option>
-                  )
-                )}
-              </select>
-            </label>
+                  <input
+                    type="text"
+                    placeholder="Ex.: 270826-1"
+                    value={
+                      formFervura.codigo
+                    }
+                    onChange={e =>
+                      alterarFervura(
+                        'codigo',
+                        e.target.value
+                      )
+                    }
+                    required
+                  />
+                </label>
 
-            <h3>
-              Antes da fervura
-            </h3>
+              </div>
 
-            <div className="campo-duplo">
               <label>
-                Volume (L)
+                Produto
 
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
+                <select
                   value={
-                    formFervura
-                      .volume_pre_fervura
+                    formFervura.produto_id
                   }
                   onChange={e =>
                     alterarFervura(
-                      'volume_pre_fervura',
+                      'produto_id',
                       e.target.value
                     )
                   }
                   required
-                />
+                >
+                  <option value="">
+                    Selecione o produto...
+                  </option>
+
+                  {produtos.map(
+                    produto => (
+                      <option
+                        key={produto.id}
+                        value={produto.id}
+                      >
+                        {produto.nome}
+                      </option>
+                    )
+                  )}
+                </select>
               </label>
 
               <label>
-                SG
+                Tanque destino
 
-                <input
-                  type="number"
-                  step="1"
-                  min="1000"
-                  max="1200"
-                  placeholder="1040"
+                <select
                   value={
-                    formFervura
-                      .densidade_pre_fervura
+                    formFervura.tanque_id
                   }
                   onChange={e =>
                     alterarFervura(
-                      'densidade_pre_fervura',
+                      'tanque_id',
                       e.target.value
                     )
                   }
-                  required
-                />
+                >
+                  <option value="">
+                    Selecione o tanque...
+                  </option>
 
-                {formFervura
-                  .densidade_pre_fervura && (
-                  <small>
-                    ≈{' '}
-                    {formatarNumero(
-                      sgParaPlato(
+                  {tanques.map(
+                    tanque => (
+                      <option
+                        key={tanque.id}
+                        value={tanque.id}
+                      >
+                        {tanque.nome} —{' '}
+                        {tanque.capacidade_litros} L
+                      </option>
+                    )
+                  )}
+                </select>
+              </label>
+            </div>
+
+            {/* =====================================================
+                PRÉ-FERVURA
+            ===================================================== */}
+
+            <div className="bloco-formulario destaque-pre">
+
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  02
+                </span>
+
+                <div>
+                  <h3>Antes da fervura</h3>
+                  <p>Dados de entrada da fervura</p>
+                </div>
+              </div>
+
+              <div className="campo-duplo">
+
+                <label>
+                  Volume
+
+                  <div className="campo-com-unidade">
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      inputMode="decimal"
+                      placeholder="Ex.: 2.000"
+                      value={
+                        formFervura
+                          .volume_pre_fervura
+                      }
+                      onChange={e =>
+                        alterarFervura(
+                          'volume_pre_fervura',
+                          e.target.value
+                        )
+                      }
+                      required
+                    />
+
+                    <span>L</span>
+                  </div>
+                </label>
+
+                <label>
+                  Densidade
+
+                  <div className="campo-com-unidade">
+                    <input
+                      type="number"
+                      step="1"
+                      min="1000"
+                      max="1200"
+                      inputMode="numeric"
+                      placeholder="Ex.: 1040"
+                      value={
                         formFervura
                           .densidade_pre_fervura
-                      ),
-                      2
-                    )}{' '}
-                    °P
-                  </small>
-                )}
-              </label>
+                      }
+                      onChange={e =>
+                        alterarFervura(
+                          'densidade_pre_fervura',
+                          e.target.value
+                        )
+                      }
+                      required
+                    />
+
+                    <span>SG</span>
+                  </div>
+
+                  {formFervura
+                    .densidade_pre_fervura && (
+                    <small className="conversao">
+                      ≈{' '}
+                      {formatarNumero(
+                        sgParaPlato(
+                          formFervura
+                            .densidade_pre_fervura
+                        ),
+                        2
+                      )}{' '}
+                      °P
+                    </small>
+                  )}
+                </label>
+
+              </div>
             </div>
 
-            <h3>
-              Depois da fervura
-            </h3>
+            {/* =====================================================
+                PÓS-FERVURA
+            ===================================================== */}
 
-            <div className="campo-duplo">
-              <label>
-                Volume (L)
+            <div className="bloco-formulario destaque-pos">
 
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={
-                    formFervura
-                      .volume_pos_fervura
-                  }
-                  onChange={e =>
-                    alterarFervura(
-                      'volume_pos_fervura',
-                      e.target.value
-                    )
-                  }
-                  required
-                />
-              </label>
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  03
+                </span>
 
-              <label>
-                SG
+                <div>
+                  <h3>Depois da fervura</h3>
+                  <p>Resultado após a fervura</p>
+                </div>
+              </div>
 
-                <input
-                  type="number"
-                  step="1"
-                  min="1000"
-                  max="1200"
-                  placeholder="1048"
-                  value={
-                    formFervura
-                      .densidade_pos_fervura
-                  }
-                  onChange={e =>
-                    alterarFervura(
-                      'densidade_pos_fervura',
-                      e.target.value
-                    )
-                  }
-                  required
-                />
+              <div className="campo-duplo">
 
-                {formFervura
-                  .densidade_pos_fervura && (
-                  <small>
-                    ≈{' '}
-                    {formatarNumero(
-                      sgParaPlato(
+                <label>
+                  Volume
+
+                  <div className="campo-com-unidade">
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      inputMode="decimal"
+                      placeholder="Ex.: 1.700"
+                      value={
+                        formFervura
+                          .volume_pos_fervura
+                      }
+                      onChange={e =>
+                        alterarFervura(
+                          'volume_pos_fervura',
+                          e.target.value
+                        )
+                      }
+                      required
+                    />
+
+                    <span>L</span>
+                  </div>
+                </label>
+
+                <label>
+                  Densidade
+
+                  <div className="campo-com-unidade">
+                    <input
+                      type="number"
+                      step="1"
+                      min="1000"
+                      max="1200"
+                      inputMode="numeric"
+                      placeholder="Ex.: 1048"
+                      value={
                         formFervura
                           .densidade_pos_fervura
-                      ),
-                      2
-                    )}{' '}
-                    °P
-                  </small>
-                )}
-              </label>
+                      }
+                      onChange={e =>
+                        alterarFervura(
+                          'densidade_pos_fervura',
+                          e.target.value
+                        )
+                      }
+                      required
+                    />
+
+                    <span>SG</span>
+                  </div>
+
+                  {formFervura
+                    .densidade_pos_fervura && (
+                    <small className="conversao">
+                      ≈{' '}
+                      {formatarNumero(
+                        sgParaPlato(
+                          formFervura
+                            .densidade_pos_fervura
+                        ),
+                        2
+                      )}{' '}
+                      °P
+                    </small>
+                  )}
+                </label>
+
+              </div>
             </div>
 
-            {(evaporacao !==
-              null ||
-              eficiencia !==
-                null) && (
-              <div className="resultado">
-                {evaporacao !==
-                  null && (
-                  <div>
-                    Evaporação:{' '}
-                    <strong>
-                      {evaporacao.toFixed(
-                        2
-                      )}
-                      %
-                    </strong>
-                  </div>
-                )}
+            {/* =====================================================
+                RESULTADOS
+            ===================================================== */}
 
-                {eficiencia !==
-                  null && (
+            {(evaporacao !== null ||
+              eficiencia !== null) && (
+
+              <div className="painel-resultados">
+
+                <div className="painel-resultados-titulo">
+                  <span>📊</span>
+
                   <div>
-                    Eficiência da mostura:{' '}
-                    <strong>
-                      {eficiencia.toFixed(
-                        2
-                      )}
-                      %
-                    </strong>
+                    <strong>Resultados</strong>
+                    <small>
+                      Indicadores calculados automaticamente
+                    </small>
                   </div>
-                )}
+                </div>
+
+                <div className="resultado-grid">
+
+                  {evaporacao !== null && (
+                    <div className="resultado-item">
+                      <span>
+                        Evaporação
+                      </span>
+
+                      <strong>
+                        {evaporacao.toFixed(2)}%
+                      </strong>
+                    </div>
+                  )}
+
+                  {eficiencia !== null && (
+                    <div className="resultado-item">
+                      <span>
+                        Eficiência da mostura
+                      </span>
+
+                      <strong>
+                        {eficiencia.toFixed(2)}%
+                      </strong>
+                    </div>
+                  )}
+
+                </div>
               </div>
             )}
 
-            <label>
-              Observação
+            {/* =====================================================
+                OBSERVAÇÃO
+            ===================================================== */}
 
-              <textarea
-                value={
-                  formFervura.observacao
-                }
-                onChange={e =>
-                  alterarFervura(
-                    'observacao',
-                    e.target.value
-                  )
-                }
-              />
-            </label>
+            <div className="bloco-formulario">
+
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  04
+                </span>
+
+                <div>
+                  <h3>Observação</h3>
+                  <p>Informações adicionais</p>
+                </div>
+              </div>
+
+              <label>
+                Observação
+
+                <textarea
+                  placeholder="Digite alguma observação sobre esta batelada..."
+                  value={
+                    formFervura.observacao
+                  }
+                  onChange={e =>
+                    alterarFervura(
+                      'observacao',
+                      e.target.value
+                    )
+                  }
+                />
+              </label>
+
+            </div>
 
             {mensagemComponente()}
 
@@ -2364,17 +2472,17 @@ function App() {
             >
               {salvando
                 ? 'Salvando...'
-                : 'SALVAR FERVURA'}
+                : '✓  SALVAR FERVURA'}
             </button>
+
           </form>
+
         </main>
 
         <Menu />
       </div>
     )
-  }
-
-  /*
+  }  /*
    * =====================================================
    * TELA FILTRAGEM
    * =====================================================

@@ -568,3 +568,347 @@ textarea {
     align-self: center;
   }
 }
+/* =====================================================
+   FORMULÁRIOS — NOVA INTERFACE
+   ===================================================== */
+
+.tela-formulario {
+  padding-bottom: 100px;
+}
+
+.titulo-formulario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.titulo-icone {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.titulo-formulario h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.titulo-formulario p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* BLOCO */
+
+.bloco-formulario {
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: #ffffff;
+}
+
+.bloco-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bloco-numero {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.bloco-cabecalho h3 {
+  margin: 0 0 3px;
+  font-size: 17px;
+}
+
+.bloco-cabecalho p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+/* DESTAQUES */
+
+.destaque-pre {
+  background: #fafafa;
+}
+
+.destaque-pos {
+  background: #fafafa;
+}
+
+/* CAMPOS */
+
+.tela-formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tela-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tela-formulario input,
+.tela-formulario select,
+.tela-formulario textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 14px 15px;
+  min-height: 50px;
+  outline: none;
+  transition: border-color 0.15s ease,
+              box-shadow 0.15s ease;
+}
+
+.tela-formulario input:focus,
+.tela-formulario select:focus,
+.tela-formulario textarea:focus {
+  border-color: #6b7280;
+  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.12);
+}
+
+.tela-formulario input::placeholder,
+.tela-formulario textarea::placeholder {
+  color: #9ca3af;
+}
+
+.tela-formulario textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* DOIS CAMPOS */
+
+.tela-formulario .campo-duplo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.tela-formulario .campo-duplo label {
+  min-width: 0;
+}
+
+/* UNIDADE */
+
+.campo-com-unidade {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-com-unidade input {
+  padding-right: 52px;
+}
+
+.campo-com-unidade span {
+  position: absolute;
+  right: 15px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.conversao {
+  margin-top: -2px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* RESULTADOS */
+
+.painel-resultados {
+  border-radius: 18px;
+  padding: 20px;
+  margin: 2px 0 18px;
+  background: #f3f4f6;
+}
+
+.painel-resultados-titulo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+
+.painel-resultados-titulo > span {
+  font-size: 24px;
+}
+
+.painel-resultados-titulo strong {
+  display: block;
+  font-size: 16px;
+}
+
+.painel-resultados-titulo small {
+  display: block;
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.resultado-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.resultado-item {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.resultado-item span {
+  display: block;
+  color: #6b7280;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.resultado-item strong {
+  font-size: 24px;
+  color: #111827;
+}
+
+/* BOTÃO SALVAR */
+
+.tela-formulario .botao-salvar {
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: 15px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: transform 0.1s ease,
+              opacity 0.15s ease;
+}
+
+.tela-formulario .botao-salvar:hover {
+  opacity: 0.92;
+}
+
+.tela-formulario .botao-salvar:active {
+  transform: scale(0.98);
+}
+
+.tela-formulario .botao-salvar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* VOLTAR */
+
+.tela-formulario .voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #4b5563;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+
+  .tela-formulario {
+    padding: 16px 14px 100px;
+  }
+
+  .titulo-formulario {
+    margin-bottom: 22px;
+  }
+
+  .titulo-formulario h2 {
+    font-size: 21px;
+  }
+
+  .titulo-icone {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    border-radius: 14px;
+  }
+
+  .bloco-formulario {
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+
+  .bloco-cabecalho {
+    margin-bottom: 16px;
+  }
+
+  .tela-formulario .campo-duplo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .tela-formulario input,
+  .tela-formulario select,
+  .tela-formulario textarea {
+    font-size: 16px;
+    min-height: 52px;
+  }
+
+  .resultado-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resultado-item {
+    padding: 14px;
+  }
+
+  .resultado-item strong {
+    font-size: 21px;
+  }
+
+  .tela-formulario .botao-salvar {
+    min-height: 60px;
+    font-size: 16px;
+  }
+}
