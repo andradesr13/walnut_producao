@@ -812,16 +812,18 @@ textarea {
 
 .tela-formulario .botao-salvar {
   width: 100%;
-  min-height: 58px;
+  min-height: 68px;
   border: none;
-  border-radius: 15px;
+  border-radius: 16px;
   background: #171717;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: bold;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   cursor: pointer;
-  margin-top: 4px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
   transition: transform 0.1s ease,
               opacity 0.15s ease;
 }
@@ -837,9 +839,7 @@ textarea {
 .tela-formulario .botao-salvar:disabled {
   opacity: 0.6;
   cursor: wait;
-}
-
-/* VOLTAR */
+}/* VOLTAR */
 
 .tela-formulario .voltar {
   display: inline-flex;
@@ -908,7 +908,8 @@ textarea {
   }
 
   .tela-formulario .botao-salvar {
-    min-height: 60px;
-    font-size: 16px;
+    min-height: 70px;
+    font-size: 18px;
+ border-radius: 17px;
   }
 }
