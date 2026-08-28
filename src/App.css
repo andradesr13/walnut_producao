@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -42,7 +43,7 @@ button {
   max-width: 760px;
   margin: 0 auto;
   background: #ffffff;
-  padding-bottom: 92px;
+  padding-bottom: 96px;
 }
 
 /* =====================================================
@@ -75,16 +76,20 @@ button {
    ===================================================== */
 
 .conteudo {
-  padding: 22px 20px 30px;
+  padding: 22px 20px 32px;
 }
 
+/* =====================================================
+   BOAS-VINDAS
+   ===================================================== */
+
 .boas-vindas {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .boas-vindas h2 {
   margin: 0 0 6px;
-  font-size: 25px;
+  font-size: 26px;
   line-height: 1.2;
   font-weight: 800;
   color: #171717;
@@ -105,45 +110,12 @@ button {
 }
 
 /* =====================================================
-   INDICADORES
-   ===================================================== */
-
-.indicadores {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 0 0 30px;
-}
-
-.card {
-  background: #f5f5f5;
-  border: 1px solid #e5e7eb;
-  border-radius: 18px;
-  padding: 18px;
-  min-height: 100px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.card span {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  color: #737373;
-  margin-bottom: 8px;
-}
-
-.card strong {
-  font-size: 27px;
-  line-height: 1;
-  color: #171717;
-}
-
-/* =====================================================
    TÍTULOS
    ===================================================== */
+
+h2 {
+  color: #171717;
+}
 
 h3 {
   margin: 30px 0 14px;
@@ -153,7 +125,71 @@ h3 {
 }
 
 /* =====================================================
-   AÇÕES PRINCIPAIS
+   INDICADORES
+   ===================================================== */
+
+.indicadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+
+  background: #f7f7f7;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+
+  padding: 18px;
+  min-height: 104px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.035);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  right: -24px;
+  bottom: -24px;
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.card span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #737373;
+  margin-bottom: 9px;
+  line-height: 1.3;
+}
+
+.card strong {
+  font-size: 27px;
+  line-height: 1;
+  color: #171717;
+  position: relative;
+  z-index: 1;
+}
+
+.card small {
+  margin-top: 7px;
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+/* =====================================================
+   HOME — AÇÕES PRINCIPAIS
    ===================================================== */
 
 .acoes {
@@ -163,21 +199,25 @@ h3 {
 
 .acoes button {
   width: 100%;
-  min-height: 112px;
+  min-height: 118px;
+
   border: 1px solid #e5e7eb;
   background: #ffffff;
   border-radius: 20px;
+
   padding: 18px 20px;
+
   text-align: left;
   cursor: pointer;
 
   display: grid;
-  grid-template-columns: 58px 1fr 25px;
+  grid-template-columns: 60px 1fr 25px;
   grid-template-rows: auto auto;
-  column-gap: 12px;
+
+  column-gap: 13px;
   align-items: center;
 
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.045);
 
   transition:
     transform 0.15s ease,
@@ -189,7 +229,8 @@ h3 {
 .acoes button:hover {
   background: #fafafa;
   border-color: #d4d4d4;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.075);
+  transform: translateY(-1px);
 }
 
 .acoes button:active {
@@ -201,16 +242,17 @@ h3 {
   grid-column: 1;
   grid-row: 1 / 3;
 
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  background: #f3f4f6;
+  width: 60px;
+  height: 60px;
+
+  border-radius: 17px;
+  background: #f1f1f1;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  font-size: 31px;
+  font-size: 32px;
 }
 
 .acoes button strong {
@@ -226,7 +268,8 @@ h3 {
   grid-column: 2;
   grid-row: 2;
 
-  margin-top: 3px;
+  margin-top: 4px;
+
   color: #737373;
   font-size: 13px;
   line-height: 1.35;
@@ -234,52 +277,27 @@ h3 {
 
 .acoes button::after {
   content: "›";
+
   grid-column: 3;
   grid-row: 1 / 3;
 
   justify-self: end;
 
-  font-size: 30px;
+  font-size: 31px;
   font-weight: 300;
   color: #a3a3a3;
 }
 
 /* =====================================================
-   BOTÃO DE INSTALAÇÃO DO APP
+   INDICADORES — SEGUNDO BLOCO
    ===================================================== */
 
-.conteudo > button {
-  width: 100%;
-  min-height: 52px;
-  margin-bottom: 18px;
-
-  border: none;
-  border-radius: 14px;
-  background: #171717;
-  color: #ffffff;
-
-  font-size: 15px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-
-  transition:
-    transform 0.15s ease,
-    background 0.15s ease;
-}
-
-.conteudo > button:hover {
-  background: #262626;
-}
-
-.conteudo > button:active {
-  transform: scale(0.98);
+.indicadores + .indicadores {
+  margin-top: -8px;
 }
 
 /* =====================================================
-   ÚLTIMOS REGISTROS
+   LISTAS / RESULTADOS
    ===================================================== */
 
 .lista-registros {
@@ -304,6 +322,12 @@ h3 {
   margin-top: 4px;
   color: #9ca3af;
   font-size: 11px;
+}
+
+.resultado div {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* =====================================================
@@ -334,6 +358,41 @@ h3 {
 .vazio span {
   font-size: 13px;
   line-height: 1.4;
+}
+
+/* =====================================================
+   BOTÃO INSTALAÇÃO
+   ===================================================== */
+
+.conteudo > button {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 18px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: #171717;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.conteudo > button:hover {
+  background: #262626;
+}
+
+.conteudo > button:active {
+  transform: scale(0.98);
 }
 
 /* =====================================================
@@ -461,114 +520,6 @@ textarea {
 }
 
 /* =====================================================
-   RESPONSIVIDADE
-   ===================================================== */
-
-@media (max-width: 480px) {
-  .conteudo {
-    padding: 20px 16px 28px;
-  }
-
-  .header {
-    padding: 20px 18px;
-  }
-
-  .header h1 {
-    font-size: 23px;
-  }
-
-  .boas-vindas h2 {
-    font-size: 23px;
-  }
-
-  .card {
-    min-height: 94px;
-    padding: 16px;
-  }
-
-  .card strong {
-    font-size: 24px;
-  }
-
-  .acoes button {
-    min-height: 108px;
-    padding: 16px;
-    grid-template-columns: 54px 1fr 22px;
-  }
-
-  .acoes button div {
-    width: 54px;
-    height: 54px;
-    font-size: 28px;
-  }
-
-  .acoes button strong {
-    font-size: 18px;
-  }
-
-  .acoes button span {
-    font-size: 12px;
-  }
-}
-
-/* =====================================================
-   DESKTOP
-   ===================================================== */
-
-@media (min-width: 761px) {
-  body {
-    padding: 20px 0;
-  }
-
-  .app {
-    min-height: calc(100vh - 40px);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.09);
-  }
-
-  .acoes {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .acoes button {
-    min-height: 170px;
-
-    grid-template-columns: 1fr 25px;
-    grid-template-rows: 58px auto auto;
-
-    padding: 20px;
-  }
-
-  .acoes button div {
-    grid-column: 1;
-    grid-row: 1;
-
-    width: 58px;
-    height: 58px;
-  }
-
-  .acoes button strong {
-    grid-column: 1;
-    grid-row: 2;
-
-    margin-top: 12px;
-  }
-
-  .acoes button span {
-    grid-column: 1;
-    grid-row: 3;
-
-    margin-top: 3px;
-  }
-
-  .acoes button::after {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-  }
-}
-/* =====================================================
    FORMULÁRIOS — NOVA INTERFACE
    ===================================================== */
 
@@ -606,8 +557,6 @@ textarea {
   font-size: 13px;
   line-height: 1.4;
 }
-
-/* BLOCO */
 
 .bloco-formulario {
   border: 1px solid #e5e7eb;
@@ -649,17 +598,10 @@ textarea {
   font-size: 12px;
 }
 
-/* DESTAQUES */
-
-.destaque-pre {
-  background: #fafafa;
-}
-
+.destaque-pre,
 .destaque-pos {
   background: #fafafa;
 }
-
-/* CAMPOS */
 
 .tela-formulario form {
   display: flex;
@@ -690,8 +632,9 @@ textarea {
   padding: 14px 15px;
   min-height: 50px;
   outline: none;
-  transition: border-color 0.15s ease,
-              box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .tela-formulario input:focus,
@@ -712,19 +655,11 @@ textarea {
   line-height: 1.5;
 }
 
-/* DOIS CAMPOS */
-
 .tela-formulario .campo-duplo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
-
-.tela-formulario .campo-duplo label {
-  min-width: 0;
-}
-
-/* UNIDADE */
 
 .campo-com-unidade {
   position: relative;
@@ -751,8 +686,6 @@ textarea {
   font-size: 12px;
   font-weight: normal;
 }
-
-/* RESULTADOS */
 
 .painel-resultados {
   border-radius: 18px;
@@ -808,8 +741,6 @@ textarea {
   color: #111827;
 }
 
-/* BOTÃO SALVAR */
-
 .tela-formulario .botao-salvar {
   width: 100%;
   min-height: 68px;
@@ -824,8 +755,9 @@ textarea {
   margin-top: 8px;
   margin-bottom: 10px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-  transition: transform 0.1s ease,
-              opacity 0.15s ease;
+  transition:
+    transform 0.1s ease,
+    opacity 0.15s ease;
 }
 
 .tela-formulario .botao-salvar:hover {
@@ -839,7 +771,7 @@ textarea {
 .tela-formulario .botao-salvar:disabled {
   opacity: 0.6;
   cursor: wait;
-}/* VOLTAR */
+}
 
 .tela-formulario .voltar {
   display: inline-flex;
@@ -850,71 +782,8 @@ textarea {
   margin-bottom: 20px;
 }
 
-/* MOBILE */
-
-@media (max-width: 520px) {
-
-  .tela-formulario {
-    padding: 16px 14px 100px;
-  }
-
-  .titulo-formulario {
-    margin-bottom: 22px;
-  }
-
-  .titulo-formulario h2 {
-    font-size: 21px;
-  }
-
-  .titulo-icone {
-    width: 48px;
-    height: 48px;
-    font-size: 26px;
-    border-radius: 14px;
-  }
-
-  .bloco-formulario {
-    padding: 16px;
-    border-radius: 16px;
-    margin-bottom: 14px;
-  }
-
-  .bloco-cabecalho {
-    margin-bottom: 16px;
-  }
-
-  .tela-formulario .campo-duplo {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .tela-formulario input,
-  .tela-formulario select,
-  .tela-formulario textarea {
-    font-size: 16px;
-    min-height: 52px;
-  }
-
-  .resultado-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .resultado-item {
-    padding: 14px;
-  }
-
-  .resultado-item strong {
-    font-size: 21px;
-  }
-
-  .tela-formulario .botao-salvar {
-    min-height: 70px;
-    font-size: 18px;
- border-radius: 17px;
-  }
-}
 /* =====================================================
-   TELA TANQUE — COMPONENTES ESPECÍFICOS
+   TELA TANQUE
    ===================================================== */
 
 .info-tanque {
@@ -1028,8 +897,9 @@ textarea {
   background: #fafafa;
   text-align: center;
   cursor: pointer;
-  transition: background 0.15s ease,
-              border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .tela-formulario .fotos-medicao label.campo-foto:hover {
@@ -1076,41 +946,7 @@ textarea {
 }
 
 /* =====================================================
-   TANQUE — MOBILE
-   ===================================================== */
-
-@media (max-width: 520px) {
-
-  .info-tanque {
-    padding: 14px;
-  }
-
-  .fotos-medicao {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .tela-formulario .fotos-medicao label.campo-foto {
-    min-height: 110px;
-    flex-direction: row;
-    justify-content: flex-start;
-    text-align: left;
-    padding: 15px;
-  }
-
-  .foto-icone {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-  }
-
-  .foto-texto {
-    flex: 1;
-  }
-}
-
-/* =====================================================
-   FILTRAGEM — NOVA INTERFACE
+   FILTRAGEM
    ===================================================== */
 
 .titulo-tela {
@@ -1141,16 +977,6 @@ textarea {
   justify-content: center;
   font-size: 28px;
   flex-shrink: 0;
-}
-
-/* BLOCO DO TANQUE */
-
-.bloco-formulario {
-  border: 1px solid #e5e7eb;
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 24px;
-  background: #ffffff;
 }
 
 .bloco-formulario.destaque {
@@ -1239,14 +1065,10 @@ textarea {
   font-size: 18px;
 }
 
-/* TÍTULO DAS ETAPAS */
-
 .secao-filtragem {
   margin-top: 28px;
   margin-bottom: 16px;
 }
-
-/* CARD DE CADA FILTRAGEM */
 
 .card-filtragem {
   border: 1px solid #dfe3e8;
@@ -1315,8 +1137,6 @@ textarea {
   background: #fee2e2;
 }
 
-/* SUBTÍTULOS */
-
 .subtitulo-form {
   display: flex;
   align-items: center;
@@ -1347,8 +1167,6 @@ textarea {
   color: #6b7280;
   font-size: 12px;
 }
-
-/* CAMPOS */
 
 .card-filtragem label,
 .bloco-formulario label {
@@ -1404,8 +1222,6 @@ textarea {
   font-weight: normal;
 }
 
-/* BOTÃO ADICIONAR */
-
 .botao-adicionar-filtragem {
   width: 100%;
   min-height: 68px;
@@ -1456,8 +1272,6 @@ textarea {
   font-size: 11px;
 }
 
-/* BOTÃO SALVAR */
-
 .botao-salvar-grande {
   min-height: 58px;
   width: 100%;
@@ -1468,9 +1282,157 @@ textarea {
   letter-spacing: 0.3px;
 }
 
-/* CELULAR */
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 520px) {
+  .conteudo {
+    padding: 20px 16px 30px;
+  }
+
+  .header {
+    padding: 20px 18px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .boas-vindas h2 {
+    font-size: 23px;
+  }
+
+  .indicadores {
+    gap: 10px;
+  }
+
+  .card {
+    min-height: 96px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .card strong {
+    font-size: 23px;
+  }
+
+  .card span {
+    font-size: 9px;
+  }
+
+  .acoes {
+    gap: 11px;
+  }
+
+  .acoes button {
+    min-height: 112px;
+    padding: 16px;
+    grid-template-columns: 55px 1fr 22px;
+    border-radius: 18px;
+  }
+
+  .acoes button div {
+    width: 55px;
+    height: 55px;
+    font-size: 29px;
+    border-radius: 15px;
+  }
+
+  .acoes button strong {
+    font-size: 18px;
+  }
+
+  .acoes button span {
+    font-size: 12px;
+  }
+
+  .resultado-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resultado-item {
+    padding: 14px;
+  }
+
+  .resultado-item strong {
+    font-size: 21px;
+  }
+
+  .tela-formulario {
+    padding: 16px 14px 100px;
+  }
+
+  .titulo-formulario {
+    margin-bottom: 22px;
+  }
+
+  .titulo-formulario h2 {
+    font-size: 21px;
+  }
+
+  .titulo-icone {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    border-radius: 14px;
+  }
+
+  .bloco-formulario {
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+
+  .bloco-cabecalho {
+    margin-bottom: 16px;
+  }
+
+  .tela-formulario .campo-duplo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .tela-formulario input,
+  .tela-formulario select,
+  .tela-formulario textarea {
+    font-size: 16px;
+    min-height: 52px;
+  }
+
+  .tela-formulario .botao-salvar {
+    min-height: 70px;
+    font-size: 18px;
+    border-radius: 17px;
+  }
+
+  .info-tanque {
+    padding: 14px;
+  }
+
+  .fotos-medicao {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tela-formulario .fotos-medicao label.campo-foto {
+    min-height: 110px;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 15px;
+  }
+
+  .foto-icone {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .foto-texto {
+    flex: 1;
+  }
+
   .titulo-tela h2 {
     font-size: 21px;
   }
@@ -1508,3 +1470,62 @@ textarea {
     padding: 8px 9px;
   }
 }
+
+/* =====================================================
+   DESKTOP
+   ===================================================== */
+
+@media (min-width: 761px) {
+  body {
+    padding: 20px 0;
+  }
+
+  .app {
+    min-height: calc(100vh - 40px);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.09);
+  }
+
+  .acoes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .acoes button {
+    min-height: 175px;
+
+    grid-template-columns: 1fr 25px;
+    grid-template-rows: 58px auto auto;
+
+    padding: 20px;
+  }
+
+  .acoes button div {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 58px;
+    height: 58px;
+  }
+
+  .acoes button strong {
+    grid-column: 1;
+    grid-row: 2;
+
+    margin-top: 12px;
+  }
+
+  .acoes button span {
+    grid-column: 1;
+    grid-row: 3;
+
+    margin-top: 3px;
+  }
+
+  .acoes button::after {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+}
+```
