@@ -2956,7 +2956,7 @@ function App() {
    * =====================================================
    */
 
-  if (tela === 'tanque') {
+    if (tela === 'tanque') {
     const tanqueSelecionado =
       tanques.find(
         tanque =>
@@ -2980,7 +2980,8 @@ function App() {
       <div className="app">
         <Cabecalho />
 
-        <main className="conteudo">
+        <main className="conteudo tela-formulario">
+
           <button
             className="voltar"
             type="button"
@@ -2989,229 +2990,357 @@ function App() {
             ← Voltar
           </button>
 
-          <h2>
-            Registro de Tanque
-          </h2>
-
-          <form
-            onSubmit={salvarTanque}
-          >
-            <label>
-              Tanque
-
-              <select
-                value={
-                  formTanque.tanque_id
-                }
-                onChange={e =>
-                  alterarTanque(
-                    'tanque_id',
-                    e.target.value
-                  )
-                }
-                required
-              >
-                <option value="">
-                  Selecione o tanque...
-                </option>
-
-                {tanques.map(
-                  tanque => (
-                    <option
-                      key={tanque.id}
-                      value={
-                        tanque.id
-                      }
-                    >
-                      {
-                        tanque.nome
-                      }{' '}
-                      —{' '}
-                      {
-                        tanque.capacidade_litros
-                      }{' '}
-                      L
-                    </option>
-                  )
-                )}
-              </select>
-            </label>
-
-            {tanqueSelecionado && (
-              <div className="resultado">
-                <strong>
-                  {
-                    tanqueSelecionado.nome
-                  }
-                </strong>
-
-                <div>
-                  Bateladas do ciclo
-                  atual:
-                </div>
-
-                {bateladasVinculadas.length ===
-                0 ? (
-                  <p>
-                    Nenhuma batelada
-                    nova encontrada
-                    para este ciclo.
-                  </p>
-                ) : (
-                  bateladasVinculadas.map(
-                    batelada => (
-                      <div
-                        key={
-                          batelada.id
-                        }
-                      >
-                        •{' '}
-                        {batelada.codigo ||
-                          'Sem código'}
-                        {batelada.produto
-                          ? ` — ${batelada.produto}`
-                          : ''}
-                      </div>
-                    )
-                  )
-                )}
-
-                {ultimoRegistro && (
-                  <small
-                    style={{
-                      display:
-                        'block',
-                      marginTop:
-                        '10px'
-                    }}
-                  >
-                    Ciclo anterior
-                    encerrado em{' '}
-                    {ultimoRegistro.created_at
-                      ? new Date(
-                          ultimoRegistro.created_at
-                        ).toLocaleString(
-                          'pt-BR'
-                        )
-                      : '-'}
-                  </small>
-                )}
-              </div>
-            )}
-
-            <label>
-              Volume final (L)
-
-              <input
-                type="number"
-                step="0.01"
-                min="0"
-                value={
-                  formTanque.volume_final
-                }
-                onChange={e =>
-                  alterarTanque(
-                    'volume_final',
-                    e.target.value
-                  )
-                }
-                required
-              />
-            </label>
-
-            <label>
-              SG final
-
-              <input
-                type="number"
-                step="1"
-                min="1000"
-                max="1200"
-                placeholder="1044"
-                value={
-                  formTanque
-                    .densidade_final
-                }
-                onChange={e =>
-                  alterarTanque(
-                    'densidade_final',
-                    e.target.value
-                  )
-                }
-                required
-              />
-
-              {formTanque
-                .densidade_final && (
-                <small>
-                  ≈{' '}
-                  {formatarNumero(
-                    sgParaPlato(
-                      formTanque
-                        .densidade_final
-                    ),
-                    2
-                  )}{' '}
-                  °P
-                </small>
-              )}
-            </label>
-
-            <div className="fotos-medicao">
-              <label>
-                Foto do nível do
-                tanque
-
-                <input
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  onChange={e =>
-                    alterarTanque(
-                      'foto_nivel',
-                      e.target.files?.[0] ||
-                        null
-                    )
-                  }
-                  required
-                />
-              </label>
-
-              <label>
-                Foto do
-                refratômetro
-
-                <input
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  onChange={e =>
-                    alterarTanque(
-                      'foto_refratometro',
-                      e.target.files?.[0] ||
-                        null
-                    )
-                  }
-                  required
-                />
-              </label>
+          <div className="titulo-formulario">
+            <div className="titulo-icone">
+              🛢️
             </div>
 
-            <label>
-              Observação
+            <div>
+              <h2>Registro de Tanque</h2>
+              <p>
+                Registre o volume, densidade e
+                evidências da medição.
+              </p>
+            </div>
+          </div>
 
-              <textarea
-                value={
-                  formTanque.observacao
-                }
-                onChange={e =>
-                  alterarTanque(
-                    'observacao',
-                    e.target.value
-                  )
-                }
-              />
-            </label>
+          <form onSubmit={salvarTanque}>
+
+            {/* =====================================================
+                TANQUE
+            ===================================================== */}
+
+            <div className="bloco-formulario">
+
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  01
+                </span>
+
+                <div>
+                  <h3>Tanque</h3>
+                  <p>Selecione o tanque da produção</p>
+                </div>
+              </div>
+
+              <label>
+                Tanque
+
+                <select
+                  value={
+                    formTanque.tanque_id
+                  }
+                  onChange={e =>
+                    alterarTanque(
+                      'tanque_id',
+                      e.target.value
+                    )
+                  }
+                  required
+                >
+                  <option value="">
+                    Selecione o tanque...
+                  </option>
+
+                  {tanques.map(
+                    tanque => (
+                      <option
+                        key={tanque.id}
+                        value={tanque.id}
+                      >
+                        {tanque.nome} —{' '}
+                        {tanque.capacidade_litros} L
+                      </option>
+                    )
+                  )}
+                </select>
+              </label>
+
+              {tanqueSelecionado && (
+                <div className="info-tanque">
+
+                  <div className="info-tanque-titulo">
+                    <strong>
+                      {tanqueSelecionado.nome}
+                    </strong>
+
+                    <span>
+                      {tanqueSelecionado.capacidade_litros} L
+                    </span>
+                  </div>
+
+                  <div className="info-tanque-ciclo">
+                    <strong>
+                      Bateladas do ciclo atual
+                    </strong>
+
+                    {bateladasVinculadas.length ===
+                    0 ? (
+                      <p>
+                        Nenhuma batelada nova
+                        encontrada para este ciclo.
+                      </p>
+                    ) : (
+                      <div className="lista-bateladas">
+                        {bateladasVinculadas.map(
+                          batelada => (
+                            <div
+                              key={
+                                batelada.id
+                              }
+                              className="item-batelada"
+                            >
+                              <span>•</span>
+
+                              <div>
+                                <strong>
+                                  {batelada.codigo ||
+                                    'Sem código'}
+                                </strong>
+
+                                {batelada.produto && (
+                                  <small>
+                                    {batelada.produto}
+                                  </small>
+                                )}
+                              </div>
+                            </div>
+                          )
+                        )}
+                      </div>
+                    )}
+
+                    {ultimoRegistro && (
+                      <small className="ciclo-anterior">
+                        Ciclo anterior encerrado em{' '}
+                        {ultimoRegistro.created_at
+                          ? new Date(
+                              ultimoRegistro.created_at
+                            ).toLocaleString(
+                              'pt-BR'
+                            )
+                          : '-'}
+                      </small>
+                    )}
+                  </div>
+
+                </div>
+              )}
+
+            </div>
+
+            {/* =====================================================
+                MEDIÇÃO
+            ===================================================== */}
+
+            <div className="bloco-formulario destaque-pos">
+
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  02
+                </span>
+
+                <div>
+                  <h3>Medição final</h3>
+                  <p>Dados medidos no tanque</p>
+                </div>
+              </div>
+
+              <div className="campo-duplo">
+
+                <label>
+                  Volume final
+
+                  <div className="campo-com-unidade">
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      inputMode="decimal"
+                      placeholder="Ex.: 2.000"
+                      value={
+                        formTanque.volume_final
+                      }
+                      onChange={e =>
+                        alterarTanque(
+                          'volume_final',
+                          e.target.value
+                        )
+                      }
+                      required
+                    />
+
+                    <span>L</span>
+                  </div>
+                </label>
+
+                <label>
+                  Densidade final
+
+                  <div className="campo-com-unidade">
+                    <input
+                      type="number"
+                      step="1"
+                      min="1000"
+                      max="1200"
+                      inputMode="numeric"
+                      placeholder="Ex.: 1044"
+                      value={
+                        formTanque
+                          .densidade_final
+                      }
+                      onChange={e =>
+                        alterarTanque(
+                          'densidade_final',
+                          e.target.value
+                        )
+                      }
+                      required
+                    />
+
+                    <span>SG</span>
+                  </div>
+
+                  {formTanque
+                    .densidade_final && (
+                    <small className="conversao">
+                      ≈{' '}
+                      {formatarNumero(
+                        sgParaPlato(
+                          formTanque
+                            .densidade_final
+                        ),
+                        2
+                      )}{' '}
+                      °P
+                    </small>
+                  )}
+                </label>
+
+              </div>
+
+            </div>
+
+            {/* =====================================================
+                FOTOS
+            ===================================================== */}
+
+            <div className="bloco-formulario">
+
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  03
+                </span>
+
+                <div>
+                  <h3>Comprovação da medição</h3>
+                  <p>
+                    Tire as fotos diretamente pelo celular
+                  </p>
+                </div>
+              </div>
+
+              <div className="fotos-medicao">
+
+                <label className="campo-foto">
+                  <span className="foto-icone">
+                    📏
+                  </span>
+
+                  <span className="foto-texto">
+                    <strong>
+                      Nível do tanque
+                    </strong>
+
+                    <small>
+                      Foto da régua/nível do tanque
+                    </small>
+                  </span>
+
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    onChange={e =>
+                      alterarTanque(
+                        'foto_nivel',
+                        e.target.files?.[0] ||
+                          null
+                      )
+                    }
+                    required
+                  />
+                </label>
+
+                <label className="campo-foto">
+                  <span className="foto-icone">
+                    🔬
+                  </span>
+
+                  <span className="foto-texto">
+                    <strong>
+                      Refratômetro
+                    </strong>
+
+                    <small>
+                      Foto mostrando a leitura
+                    </small>
+                  </span>
+
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    onChange={e =>
+                      alterarTanque(
+                        'foto_refratometro',
+                        e.target.files?.[0] ||
+                          null
+                      )
+                    }
+                    required
+                  />
+                </label>
+
+              </div>
+
+            </div>
+
+            {/* =====================================================
+                OBSERVAÇÃO
+            ===================================================== */}
+
+            <div className="bloco-formulario">
+
+              <div className="bloco-cabecalho">
+                <span className="bloco-numero">
+                  04
+                </span>
+
+                <div>
+                  <h3>Observação</h3>
+                  <p>Informações adicionais</p>
+                </div>
+              </div>
+
+              <label>
+                Observação
+
+                <textarea
+                  placeholder="Digite alguma observação sobre o tanque..."
+                  value={
+                    formTanque.observacao
+                  }
+                  onChange={e =>
+                    alterarTanque(
+                      'observacao',
+                      e.target.value
+                    )
+                  }
+                />
+              </label>
+
+            </div>
 
             {mensagemComponente()}
 
@@ -3225,16 +3354,17 @@ function App() {
             >
               {salvando
                 ? 'Salvando...'
-                : 'SALVAR TANQUE'}
+                : '✓  SALVAR TANQUE'}
             </button>
+
           </form>
+
         </main>
 
         <Menu />
       </div>
     )
   }
-
   /*
    * =====================================================
    * TELA DADOS
