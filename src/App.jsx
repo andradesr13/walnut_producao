@@ -2482,60 +2482,78 @@ function App() {
         <Menu />
       </div>
     )
-  }  /*
-   * =====================================================
-   * TELA FILTRAGEM
-   * =====================================================
-   */
+  }  
 
-  if (tela === 'filtragem') {
-    const tanqueSelecionado =
-      tanques.find(
-        tanque =>
-          Number(tanque.id) ===
-          Number(
-            tanqueFiltragemId
-          )
-      )
+/*
+ * =====================================================
+ * TELA FILTRAGEM
+ * =====================================================
+ */
 
-    const semMedidor =
-      tanqueSelecionado?.nome === 'F3' ||
-      tanqueSelecionado?.nome === 'F4'
+if (tela === 'filtragem') {
+  const tanqueSelecionado =
+    tanques.find(
+      tanque =>
+        Number(tanque.id) ===
+        Number(tanqueFiltragemId)
+    )
 
-    const volumeFiltrado =
-      calcularVolumeFiltradoTanque(
-        tanqueFiltragemId
-      )
+  const semMedidor =
+    tanqueSelecionado?.nome === 'F3' ||
+    tanqueSelecionado?.nome === 'F4'
 
-    return (
-      <div className="app">
-        <Cabecalho />
+  const volumeFiltrado =
+    calcularVolumeFiltradoTanque(
+      tanqueFiltragemId
+    )
 
-        <main className="conteudo">
-          <button
-            className="voltar"
-            type="button"
-            onClick={voltarInicio}
-          >
-            ← Voltar
-          </button>
+  return (
+    <div className="app">
+      <Cabecalho />
 
-          <h2>
-            Registro de Filtragem
-          </h2>
+      <main className="conteudo">
 
-          <form
-            onSubmit={
-              salvarFiltragens
-            }
-          >
+        <button
+          className="voltar"
+          type="button"
+          onClick={voltarInicio}
+        >
+          ← Voltar
+        </button>
+
+        <div className="titulo-tela">
+          <span className="icone-tela">🧪</span>
+
+          <div>
+            <h2>Registro de Filtragem</h2>
+            <p>
+              Registre cada etapa da filtragem
+              do tanque.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={salvarFiltragens}>
+
+          {/* TANQUE */}
+          <section className="bloco-formulario destaque">
+
+            <div className="bloco-titulo">
+              <span>1</span>
+
+              <div>
+                <h3>Tanque filtrado</h3>
+                <small>
+                  Selecione o tanque que será filtrado.
+                </small>
+              </div>
+            </div>
+
             <label>
-              Tanque filtrado
+              Tanque
 
               <select
-                value={
-                  tanqueFiltragemId
-                }
+                value={tanqueFiltragemId}
                 onChange={e =>
                   selecionarTanqueParaFiltragem(
                     e.target.value
@@ -2547,58 +2565,50 @@ function App() {
                   Selecione o tanque...
                 </option>
 
-                {tanques.map(
-                  tanque => (
-                    <option
-                      key={tanque.id}
-                      value={
-                        tanque.id
-                      }
-                    >
-                      {
-                        tanque.nome
-                      }{' '}
-                      —{' '}
-                      {
-                        tanque.capacidade_litros
-                      }{' '}
-                      L
-                    </option>
-                  )
-                )}
+                {tanques.map(tanque => (
+                  <option
+                    key={tanque.id}
+                    value={tanque.id}
+                  >
+                    {tanque.nome} —{' '}
+                    {tanque.capacidade_litros} L
+                  </option>
+                ))}
               </select>
             </label>
 
             {tanqueSelecionado && (
-              <div className="resultado">
-                <strong>
-                  {
-                    tanqueSelecionado.nome
-                  }
-                </strong>
+              <div className="info-tanque">
+
+                <div className="info-tanque-topo">
+                  <strong>
+                    {tanqueSelecionado.nome}
+                  </strong>
+
+                  <span>
+                    {tanqueSelecionado.capacidade_litros} L
+                  </span>
+                </div>
 
                 {semMedidor ? (
                   <p>
-                    Este tanque não
-                    possui medidor de
-                    nível. Os volumes
-                    do tanque são
+                    ⚠️ Este tanque não possui medidor
+                    de nível. Os volumes do tanque são
                     opcionais.
                   </p>
                 ) : (
                   <p>
-                    O volume do tanque
-                    pode ser
-                    acompanhado pelo
-                    medidor.
+                    ✓ Volume do tanque acompanhado
+                    pelo medidor.
                   </p>
                 )}
 
-                {volumeFiltrado >
-                  0 && (
-                  <div>
-                    Volume total já
-                    filtrado:{' '}
+                {volumeFiltrado > 0 && (
+                  <div className="volume-acumulado">
+                    <span>
+                      Volume já filtrado
+                    </span>
+
                     <strong>
                       {formatarNumero(
                         volumeFiltrado,
@@ -2608,348 +2618,376 @@ function App() {
                     </strong>
                   </div>
                 )}
+
               </div>
             )}
 
-            {filtragens.map(
-              filtragem => (
-                <section
-                  className="resultado"
-                  key={
-                    filtragem.numero_filtragem
+          </section>
+
+          {/* FILTRAGENS */}
+          <div className="bloco-titulo secao-filtragem">
+            <span>2</span>
+
+            <div>
+              <h3>Etapas da filtragem</h3>
+              <small>
+                Registre cada passagem pelo filtro.
+              </small>
+            </div>
+          </div>
+
+          {filtragens.map(filtragem => (
+            <section
+              className="card-filtragem"
+              key={filtragem.numero_filtragem}
+            >
+
+              {/* CABEÇALHO */}
+              <div className="cabecalho-filtragem">
+
+                <div className="numero-filtragem">
+                  <strong>
+                    {filtragem.numero_filtragem}
+                  </strong>
+
+                  <div>
+                    <span>
+                      {filtragem.numero_filtragem}ª
+                      filtragem
+                    </span>
+
+                    <small>
+                      Dados desta etapa
+                    </small>
+                  </div>
+                </div>
+
+                {filtragens.length > 1 && (
+                  <button
+                    type="button"
+                    className="botao-remover"
+                    onClick={() =>
+                      removerFiltragem(
+                        filtragem.numero_filtragem
+                      )
+                    }
+                  >
+                    × Remover
+                  </button>
+                )}
+
+              </div>
+
+              {/* VOLUMES DO TANQUE */}
+              <div className="subtitulo-form">
+                <span>📏</span>
+                <strong>Volume do tanque</strong>
+              </div>
+
+              <div className="campo-duplo">
+
+                <label>
+                  Volume inicial (L)
+
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={
+                      filtragem.volume_tanque_inicial
+                    }
+                    onChange={e =>
+                      alterarFiltragem(
+                        filtragem.numero_filtragem,
+                        'volume_tanque_inicial',
+                        e.target.value
+                      )
+                    }
+                    required={!semMedidor}
+                  />
+
+                  {semMedidor && (
+                    <small>
+                      Opcional — sem medidor.
+                    </small>
+                  )}
+                </label>
+
+                <label>
+                  Volume final (L)
+
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={
+                      filtragem.volume_tanque_final
+                    }
+                    onChange={e =>
+                      alterarFiltragem(
+                        filtragem.numero_filtragem,
+                        'volume_tanque_final',
+                        e.target.value
+                      )
+                    }
+                    required={!semMedidor}
+                  />
+
+                  {semMedidor && (
+                    <small>
+                      Opcional — sem medidor.
+                    </small>
+                  )}
+                </label>
+
+              </div>
+
+              {/* F5 */}
+              <div className="subtitulo-form f5-titulo">
+                <span>🧪</span>
+                <div>
+                  <strong>F5 — tanque filtrado</strong>
+                  <small>
+                    Informe a posição do nível e,
+                    quando possível, o volume.
+                  </small>
+                </div>
+              </div>
+
+              <div className="campo-duplo">
+
+                <label>
+                  Posição inicial
+
+                  <select
+                    value={
+                      filtragem.posicao_f5_inicial
+                    }
+                    onChange={e =>
+                      alterarFiltragem(
+                        filtragem.numero_filtragem,
+                        'posicao_f5_inicial',
+                        e.target.value
+                      )
+                    }
+                    required
+                  >
+                    <option value="">
+                      Selecione...
+                    </option>
+
+                    <option value="abaixo">
+                      Abaixo do medidor
+                    </option>
+
+                    <option value="medidor">
+                      No medidor
+                    </option>
+
+                    <option value="acima">
+                      Acima do medidor
+                    </option>
+                  </select>
+                </label>
+
+                <label>
+                  Volume F5 inicial (L)
+
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={
+                      filtragem.volume_f5_inicial
+                    }
+                    onChange={e =>
+                      alterarFiltragem(
+                        filtragem.numero_filtragem,
+                        'volume_f5_inicial',
+                        e.target.value
+                      )
+                    }
+                    disabled={
+                      filtragem.posicao_f5_inicial !==
+                      'medidor'
+                    }
+                  />
+
+                  {filtragem.posicao_f5_inicial !==
+                    'medidor' && (
+                    <small>
+                      Volume não mensurável.
+                    </small>
+                  )}
+                </label>
+
+              </div>
+
+              <div className="campo-duplo">
+
+                <label>
+                  Posição final
+
+                  <select
+                    value={
+                      filtragem.posicao_f5_final
+                    }
+                    onChange={e =>
+                      alterarFiltragem(
+                        filtragem.numero_filtragem,
+                        'posicao_f5_final',
+                        e.target.value
+                      )
+                    }
+                    required
+                  >
+                    <option value="">
+                      Selecione...
+                    </option>
+
+                    <option value="abaixo">
+                      Abaixo do medidor
+                    </option>
+
+                    <option value="medidor">
+                      No medidor
+                    </option>
+
+                    <option value="acima">
+                      Acima do medidor
+                    </option>
+                  </select>
+                </label>
+
+                <label>
+                  Volume F5 final (L)
+
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={
+                      filtragem.volume_f5_final
+                    }
+                    onChange={e =>
+                      alterarFiltragem(
+                        filtragem.numero_filtragem,
+                        'volume_f5_final',
+                        e.target.value
+                      )
+                    }
+                    disabled={
+                      filtragem.posicao_f5_final !==
+                      'medidor'
+                    }
+                  />
+
+                  {filtragem.posicao_f5_final !==
+                    'medidor' && (
+                    <small>
+                      Volume não mensurável.
+                    </small>
+                  )}
+                </label>
+
+              </div>
+
+              {/* ENVASE */}
+              <label className="campo-envase">
+                Teve envase?
+
+                <select
+                  value={
+                    filtragem.teve_envase
+                      ? 'sim'
+                      : 'nao'
+                  }
+                  onChange={e =>
+                    alterarFiltragem(
+                      filtragem.numero_filtragem,
+                      'teve_envase',
+                      e.target.value === 'sim'
+                    )
                   }
                 >
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent:
-                        'space-between',
-                      alignItems:
-                        'center',
-                      gap: '12px'
-                    }}
-                  >
-                    <h3>
-                      {
-                        filtragem.numero_filtragem
-                      }
-                      ª Filtragem
-                    </h3>
+                  <option value="nao">
+                    Não
+                  </option>
 
-                    {filtragens.length >
-                      1 && (
-                      <button
-                        type="button"
-                        className="voltar"
-                        onClick={() =>
-                          removerFiltragem(
-                            filtragem.numero_filtragem
-                          )
-                        }
-                      >
-                        Remover
-                      </button>
-                    )}
-                  </div>
+                  <option value="sim">
+                    Sim
+                  </option>
+                </select>
+              </label>
 
-                  <div className="campo-duplo">
-                    <label>
-                      Volume inicial (L)
+              {/* OBSERVAÇÃO */}
+              <label>
+                Observação
 
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        value={
-                          filtragem.volume_tanque_inicial
-                        }
-                        onChange={e =>
-                          alterarFiltragem(
-                            filtragem.numero_filtragem,
-                            'volume_tanque_inicial',
-                            e.target.value
-                          )
-                        }
-                        required={
-                          !semMedidor
-                        }
-                      />
+                <textarea
+                  value={
+                    filtragem.observacao
+                  }
+                  onChange={e =>
+                    alterarFiltragem(
+                      filtragem.numero_filtragem,
+                      'observacao',
+                      e.target.value
+                    )
+                  }
+                  placeholder="Alguma informação importante sobre esta filtragem?"
+                />
+              </label>
 
-                      {semMedidor && (
-                        <small>
-                          Opcional —
-                          tanque sem
-                          medidor.
-                        </small>
-                      )}
-                    </label>
+            </section>
+          ))}
 
-                    <label>
-                      Volume final (L)
-
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        value={
-                          filtragem.volume_tanque_final
-                        }
-                        onChange={e =>
-                          alterarFiltragem(
-                            filtragem.numero_filtragem,
-                            'volume_tanque_final',
-                            e.target.value
-                          )
-                        }
-                        required={
-                          !semMedidor
-                        }
-                      />
-
-                      {semMedidor && (
-                        <small>
-                          Opcional —
-                          tanque sem
-                          medidor.
-                        </small>
-                      )}
-                    </label>
-                  </div>
-
-                  <h4>
-                    F5 — tanque
-                    filtrado
-                  </h4>
-
-                  <label>
-                    Posição inicial do
-                    nível
-
-                    <select
-                      value={
-                        filtragem.posicao_f5_inicial
-                      }
-                      onChange={e =>
-                        alterarFiltragem(
-                          filtragem.numero_filtragem,
-                          'posicao_f5_inicial',
-                          e.target.value
-                        )
-                      }
-                      required
-                    >
-                      <option value="">
-                        Selecione...
-                      </option>
-
-                      <option value="abaixo">
-                        Abaixo do
-                        medidor
-                      </option>
-
-                      <option value="medidor">
-                        No medidor
-                      </option>
-
-                      <option value="acima">
-                        Acima do
-                        medidor
-                      </option>
-                    </select>
-                  </label>
-
-                  <label>
-                    Volume F5 inicial
-                    (L)
-
-                    <input
-                      type="number"
-                      step="0.01"
-                      min="0"
-                      value={
-                        filtragem.volume_f5_inicial
-                      }
-                      onChange={e =>
-                        alterarFiltragem(
-                          filtragem.numero_filtragem,
-                          'volume_f5_inicial',
-                          e.target.value
-                        )
-                      }
-                      disabled={
-                        filtragem.posicao_f5_inicial !==
-                        'medidor'
-                      }
-                    />
-
-                    {filtragem
-                      .posicao_f5_inicial !==
-                      'medidor' && (
-                      <small>
-                        Volume não
-                        mensurável
-                        nessa posição.
-                      </small>
-                    )}
-                  </label>
-
-                  <label>
-                    Posição final do
-                    nível
-
-                    <select
-                      value={
-                        filtragem.posicao_f5_final
-                      }
-                      onChange={e =>
-                        alterarFiltragem(
-                          filtragem.numero_filtragem,
-                          'posicao_f5_final',
-                          e.target.value
-                        )
-                      }
-                      required
-                    >
-                      <option value="">
-                        Selecione...
-                      </option>
-
-                      <option value="abaixo">
-                        Abaixo do
-                        medidor
-                      </option>
-
-                      <option value="medidor">
-                        No medidor
-                      </option>
-
-                      <option value="acima">
-                        Acima do
-                        medidor
-                      </option>
-                    </select>
-                  </label>
-
-                  <label>
-                    Volume F5 final
-                    (L)
-
-                    <input
-                      type="number"
-                      step="0.01"
-                      min="0"
-                      value={
-                        filtragem.volume_f5_final
-                      }
-                      onChange={e =>
-                        alterarFiltragem(
-                          filtragem.numero_filtragem,
-                          'volume_f5_final',
-                          e.target.value
-                        )
-                      }
-                      disabled={
-                        filtragem.posicao_f5_final !==
-                        'medidor'
-                      }
-                    />
-
-                    {filtragem
-                      .posicao_f5_final !==
-                      'medidor' && (
-                      <small>
-                        Volume não
-                        mensurável
-                        nessa posição.
-                      </small>
-                    )}
-                  </label>
-
-                  <label>
-                    Teve envase?
-
-                    <select
-                      value={
-                        filtragem.teve_envase
-                          ? 'sim'
-                          : 'nao'
-                      }
-                      onChange={e =>
-                        alterarFiltragem(
-                          filtragem.numero_filtragem,
-                          'teve_envase',
-                          e.target.value ===
-                            'sim'
-                        )
-                      }
-                    >
-                      <option value="nao">
-                        Não
-                      </option>
-
-                      <option value="sim">
-                        Sim
-                      </option>
-                    </select>
-                  </label>
-
-                  <label>
-                    Observação
-
-                    <textarea
-                      value={
-                        filtragem.observacao
-                      }
-                      onChange={e =>
-                        alterarFiltragem(
-                          filtragem.numero_filtragem,
-                          'observacao',
-                          e.target.value
-                        )
-                      }
-                    />
-                  </label>
-                </section>
-              )
-            )}
-
-            {tanqueSelecionado && (
-              <button
-                type="button"
-                className="voltar"
-                onClick={
-                  adicionarFiltragem
-                }
-              >
-                + Adicionar outra
-                filtragem
-              </button>
-            )}
-
-            {mensagemComponente()}
-
+          {/* ADICIONAR */}
+          {tanqueSelecionado && (
             <button
-              className="botao-salvar"
-              type="submit"
-              disabled={
-                salvando ||
-                !tanqueFiltragemId
-              }
+              type="button"
+              className="botao-adicionar-filtragem"
+              onClick={adicionarFiltragem}
             >
-              {salvando
-                ? 'Salvando...'
-                : filtragens.length > 1
-                ? 'SALVAR FILTRAGENS'
-                : 'SALVAR FILTRAGEM'}
+              <span>＋</span>
+              <div>
+                <strong>
+                  Adicionar outra filtragem
+                </strong>
+
+                <small>
+                  Para continuar o ciclo deste tanque
+                </small>
+              </div>
             </button>
-          </form>
-        </main>
+          )}
 
-        <Menu />
-      </div>
-    )
-  }
+          {mensagemComponente()}
 
+          {/* SALVAR */}
+          <button
+            className="botao-salvar botao-salvar-grande"
+            type="submit"
+            disabled={
+              salvando ||
+              !tanqueFiltragemId
+            }
+          >
+            {salvando
+              ? 'Salvando...'
+              : filtragens.length > 1
+              ? 'SALVAR FILTRAGENS'
+              : 'SALVAR FILTRAGEM'}
+          </button>
+
+        </form>
+
+      </main>
+
+      <Menu />
+    </div>
+  )
+}
   /*
    * =====================================================
    * TELA TANQUE

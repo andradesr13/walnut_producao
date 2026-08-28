@@ -1108,3 +1108,403 @@ textarea {
     flex: 1;
   }
 }
+
+/* =====================================================
+   FILTRAGEM — NOVA INTERFACE
+   ===================================================== */
+
+.titulo-tela {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.titulo-tela h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.titulo-tela p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.icone-tela {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+/* BLOCO DO TANQUE */
+
+.bloco-formulario {
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #ffffff;
+}
+
+.bloco-formulario.destaque {
+  background: #fafafa;
+}
+
+.bloco-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.bloco-titulo > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #171717;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.bloco-titulo h3 {
+  margin: 0 0 3px;
+  font-size: 17px;
+}
+
+.bloco-titulo small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.info-tanque {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e5e7eb;
+}
+
+.info-tanque-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.info-tanque-topo strong {
+  font-size: 20px;
+}
+
+.info-tanque-topo span {
+  background: #f3f4f6;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.info-tanque p {
+  margin: 10px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.volume-acumulado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.volume-acumulado span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.volume-acumulado strong {
+  font-size: 18px;
+}
+
+/* TÍTULO DAS ETAPAS */
+
+.secao-filtragem {
+  margin-top: 28px;
+  margin-bottom: 16px;
+}
+
+/* CARD DE CADA FILTRAGEM */
+
+.card-filtragem {
+  border: 1px solid #dfe3e8;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cabecalho-filtragem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.numero-filtragem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.numero-filtragem > strong {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #171717;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.numero-filtragem div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.numero-filtragem span {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.numero-filtragem small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.botao-remover {
+  border: none;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.botao-remover:hover {
+  background: #fee2e2;
+}
+
+/* SUBTÍTULOS */
+
+.subtitulo-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 12px;
+}
+
+.subtitulo-form > span {
+  font-size: 18px;
+}
+
+.subtitulo-form strong {
+  font-size: 14px;
+}
+
+.subtitulo-form.f5-titulo {
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.subtitulo-form.f5-titulo div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.subtitulo-form.f5-titulo small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* CAMPOS */
+
+.card-filtragem label,
+.bloco-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.card-filtragem input,
+.card-filtragem select,
+.card-filtragem textarea,
+.bloco-formulario input,
+.bloco-formulario select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #d1d5db;
+  border-radius: 11px;
+  padding: 11px 13px;
+  background: white;
+  color: #111827;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.card-filtragem input:focus,
+.card-filtragem select:focus,
+.card-filtragem textarea:focus,
+.bloco-formulario input:focus,
+.bloco-formulario select:focus {
+  outline: none;
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+.card-filtragem textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.card-filtragem input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.card-filtragem label small,
+.bloco-formulario label small {
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: normal;
+}
+
+/* BOTÃO ADICIONAR */
+
+.botao-adicionar-filtragem {
+  width: 100%;
+  min-height: 68px;
+  border: 2px dashed #d1d5db;
+  border-radius: 16px;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-align: left;
+  cursor: pointer;
+  margin: 8px 0 20px;
+  transition: 0.2s;
+}
+
+.botao-adicionar-filtragem:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.botao-adicionar-filtragem > span {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #171717;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.botao-adicionar-filtragem div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.botao-adicionar-filtragem strong {
+  font-size: 14px;
+  color: #111827;
+}
+
+.botao-adicionar-filtragem small {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+/* BOTÃO SALVAR */
+
+.botao-salvar-grande {
+  min-height: 58px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 14px;
+  margin-top: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+  .titulo-tela h2 {
+    font-size: 21px;
+  }
+
+  .icone-tela {
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
+  }
+
+  .bloco-formulario,
+  .card-filtragem {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .campo-duplo {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card-filtragem input,
+  .card-filtragem select,
+  .card-filtragem textarea,
+  .bloco-formulario input,
+  .bloco-formulario select {
+    min-height: 50px;
+  }
+
+  .numero-filtragem span {
+    font-size: 16px;
+  }
+
+  .botao-remover {
+    padding: 8px 9px;
+  }
+}
